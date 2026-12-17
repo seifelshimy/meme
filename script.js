@@ -87,6 +87,19 @@ document.addEventListener('click', (e) => {
   if (target) go(target.dataset.go);
 });
 
+// ---- Back button + "3 / 11" counter on every screen after the lock ----
+const screens = [...document.querySelectorAll('.screen')];
+screens.forEach((screen, i) => {
+  if (i === 0) return; // the lock screen has none
+  const bar = document.createElement('div');
+  bar.className = 'topbar';
+  bar.innerHTML = (i > 1 ? '<button type="button" class="back">← Back</button>' : '') +
+    '<span class="step">' + (i + 1) + ' / ' + screens.length + '</span>';
+  const back = bar.querySelector('.back');
+  if (back) back.addEventListener('click', () => go(screens[i - 1].id));
+  screen.prepend(bar);
+});
+
 // ---- 1. Lock ----
 $('lock-form').addEventListener('submit', (e) => {
   e.preventDefault();

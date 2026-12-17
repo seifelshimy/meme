@@ -80,6 +80,16 @@ main { position: relative; z-index: 1; max-width: 430px; margin: 0 auto; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 h1[tabindex="-1"]:focus { outline: none; } /* titles get focus only so screen readers announce each new screen */
 
+/* ===== Top bar on every screen: back button + "3 / 11" ===== */
+.topbar { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin: -24px 0 4px; }
+.back {
+  min-height: 44px; padding: 0 14px; border: 2px solid rgba(255, 255, 255, .5); border-radius: 22px;
+  background: transparent; color: #fff; cursor: pointer;
+  font-family: Quicksand, sans-serif; font-size: 14px; font-weight: 700;
+}
+.step { margin-left: auto; font-family: Quicksand, sans-serif; font-size: 14px; font-weight: 700; color: var(--soft); }
+.btn.whatsapp { background: #fff; color: #0B6B37; }
+
 /* ===== 1. Lock ===== */
 .lock-circle {
   width: 112px; height: 112px; margin: 6px auto 0; border-radius: 50%;
